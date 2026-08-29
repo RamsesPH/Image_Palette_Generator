@@ -74,6 +74,39 @@
     text-align: center;
 }
 
+.palette-box {
+    width: 80px;
+    height: 80px;
+    margin: 10px;
+    border-radius: 8px; /* Optional: makes the corners rounded */
+    display: inline-block; /* Ensures they sit side-by-side */
+}
+
+.palette-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hex-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #333;
+    font-family: monospace;
+}
+
+.hex-label:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.rgb-label {
+    font-size: 0.75rem;
+    color: #555;
+    font-family: monospace;
+    margin-top: -4px;
+}
+
 .btn{
     margin: 55px;
 }

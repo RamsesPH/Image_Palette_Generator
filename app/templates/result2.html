@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Color Palette{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Extracted Color Palette</h2>
+
+<div class="text-center mb-4"> 
+    <img src="{{ url_for('static', filename='images/' + file_path.split('/')[-1]) }}" class="img-fluid rounded shadow" style="max-height: 400px;"> 
+</div> 
+
+
+<div class="d-flex flex-wrap justify-content-center">
+   {% for hex in hex_codes %}
+    <div class="palette-item text-center mx-2 my-2">
+
+        <div class="palette-box shadow-sm"
+             style="background: {{ hex }}; width: 80px; height: 80px; border-radius: 8px;">
+        </div>
+
+        <div class="hex-label mt-1" onclick="navigator.clipboard.writeText('{{ hex }}')">
+            {{ hex }}
+        </div>
+
+        <div class="rgb-label">
+            {% set r = hex[1:3] | int(base=16) %}
+            {% set g = hex[3:5] | int(base=16) %}
+            {% set b = hex[5:7] | int(base=16) %}
+            rgb({{ r }}, {{ g }}, {{ b }})
+        </div>
+
+    </div>
+{% endfor %}
+
+</div>
+
+<div class="text-center mt-4 d-flex justify-content-center gap-4">
+    <a href="{{ url_for('routes.index') }}" class="btn btn-primary">
+        Upload Another Image
+    </a>
+
+    <a href="{{ url_for('routes.download_palette') }}" class="btn btn-success">
+        Download Palette (PNG)
+    </a>
+</div>
+
+
+{% endblock %}
+
+
